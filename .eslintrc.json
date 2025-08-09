@@ -1,0 +1,71 @@
+{
+	"parserOptions": {
+		"ecmaVersion": "latest"
+	},
+	"env": {
+		"es6": true,
+		"node": true
+	},
+	"extends": "eslint:recommended",
+	"rules": {
+		"indent": [
+			"error",
+			"tab"
+		],
+		"quotes": [
+			"error",
+			"double"
+		],
+		"semi": [
+			"error",
+			"always"
+		],
+		"no-extra-parens": [
+			"error",
+			"all"
+		],
+		"block-scoped-var": [
+			"error"
+		],
+		"curly": [
+			"error",
+			"all"
+		],
+		"no-multi-spaces": [
+			"error"
+		],
+		"no-redeclare": [
+			"error"
+		],
+		"no-sync": [
+			"error",
+			{ "allowAtRootLevel": true }
+		],
+		"block-spacing": [
+			"error"
+		],
+		"brace-style": [
+			"error",
+			"1tbs"
+		],
+		"camelcase": [
+			"error",
+			{ "properties": "never" }
+		],
+		"capitalized-comments": [
+			"error",
+			"always",
+			{ "ignoreConsecutiveComments": true, "ignoreInlineComments": true }
+		],
+		"comma-dangle": [
+			"error"
+		],
+		"comma-spacing": [
+			"error",
+			{ "before": false, "after": true }
+		],
+		"func-call-spacing": [
+			"error"
+		]
+	}
+}

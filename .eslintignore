@@ -1,0 +1,5 @@
+# /node_modules/* --- ignored by default
+# Ignore Logs directory
+logs/*
+# Ignore Documentation directory
+docs/*

@@ -1,0 +1,116 @@
+var locale = {
+	app: {
+		API_NOT_FOUND: { code: 100, errorMessage: "API not found on requested path." },
+		API_FORBIDDEN: { code: 101, errorMessage: "Your are not logged in." },
+		API_INVALID_PARAMETER: { code: 102, errorMessage: "Invalid value supplied for the Parameter '%s' in request." },
+		API_INVALID_FILTER_PARAMETER: { code: 102, errorMessage: "Invalid %s ID supplied in filter" },
+		API_INVALID_ID: { code: 103, errorMessage: "Invalid record ID supplied in request." },
+		MISSING_RECORD_ID: { code: 104, errorMessage: "Record ID is missing in request." },
+		INTERNAL_SERVER_ERROR: { code: 200, errorMessage: "Internal Server Error occurred. Please contact Administrator." },
+		DATASOURCE_UNAVAILABLE: { code: 403, errorMessage: "Datasource not available to connect: %s" },
+		ACTION_UNAVAILABLE: { code: 403, errorMessage: "The action is not available to connect: %s" }
+	},
+	auth: {
+		USER_NOT_FOUND: { code: 300, errorMessage: "User not found." },
+		INVALID_PASSWORD: { code: 301, errorMessage: "Password does not match." },
+		INACTIVE_USER_STATUS: { code: 302, errorMessage: "User status is inactive."}
+	},
+	acl: {
+		FORBIDDEN: { code: 401, errorMessage: "You are not allowed to perform this Action." },
+		ROLE_ALREADY_EXIST: { code: 402, errorMessage: "Role already exist." },
+		INVALID_USER_IDS: {code: 104, errorMessage: "Invalid User Name."},
+		PERMISSIONS_INVALID: {code: 104, errorMessage: "Permissions are missing or not supplied correctly"},
+		INVALID_MODULE: {code: 104, errorMessage: "Invalid Module Name"}
+	},
+	user: {
+		INVALID_FORMAT: { code: 102, errorMessage: "Invalid %s format supplied for the Parameter '%s' in request." },
+		ERROR_CREATING_USER: { code:500, errorMessage:"Error creating a new user."},
+		ERROR_UPDATING_USER: { code:500, errorMessage:"Error updating the user details."},
+		ERROR_UPDATING_STATUS: { code:500, errorMessage:"Error updating the status of user."},
+		STATUS_ALREADY_SET: { code: 402, errorMessage: "Status already set." },
+		ERROR_FETCHING_DETAIL: { code: 300, errorMessage: "Detail not found." },
+		USER_NOT_FOUND: { code: 300, errorMessage: "User not found." },
+		NO_ROLE_DEFINED :{code:200, errorMessage: "No role defined for this user."},
+		GROUP_NOT_FOUND: {code:300, errorMessage: "Group not found."},
+		USER_ALREADY_EXISTS: {code: 402, errorMessage: "User already exists in the group."},
+		ERROR_ADDING_USER: {code: 500, errorMessage: "Error adding user to group."},
+		ERROR_CREATING_GROUP: {code: 500, errorMessage:"Error creating a new group. "},
+		ERROR_REMOVING_USER_FROM_GROUP: {code:500, errorMessage: "Error removing user from group."},
+		ERROR_UPDATING_GROUP: {code:500, errorMessage: "Error while updating the group."},
+		ERROR_DELETING_GROUP :{code: 500, errorMessage: "An error occurred while deleting the group."},
+		USER_ID_MISSING : {code:400, errorMessage:"User ID is missing."},
+		ERROR_UPDATING_GROUP_USERS:{code: 400, errorMessage:"Error while updating users in usergroup."},
+		EMAIL_ALREADY_EXISTS : { code:402, errorMessage:"Email is already in use. Please choose a different email."},
+		MOBILE_ALREADY_USE : {code:402, errorMessage:"Mobile number already exists. "},
+		INTERNAL_SERVER_ERROR: { code: 502, errorMessage: "Internal Server Error occurred. Please contact Administrator." },
+		RESET_PASSWORD_TOKEN: { code: 503, errorMessage: "Reset Password Link expired."},
+		RESET_PASSWORD_ERROR: {code: 504, errorMessage: " Please check your Email for the Link. If your Account is registered, you will get a Reset Password Link. If you don't get it, either Account doesn't exist or it is inactive."}
+	},
+	event: {
+		MISSING_ACTION: { code: 400, errorMessage:"Missing Action in request."},
+		NOT_FOUND: { code: 404, errorMessage: "Event not found." },
+		ALREADY_CLOSED: { code: 402, errorMessage: "Event is already closed." },
+		ERROR_ACKNOWLEDGE: { code: 406, errorMessage:"Error while acknowledging the event."},
+		INVALID_TRIGGER_REQUEST: { code: 407, errorMessage:"Invalid Trigger data passed in request."},
+		INVALID_TRIGGER_MODULE: { code: 407, errorMessage:"Invalid Trigger Module passed in request."},
+		INVALID_TRIGGER_FIELD: { code: 407, errorMessage:"Invalid Trigger Module Field passed in request."},
+		ERROR_TRIGGER_FIELD_VALUES: { code: 408, errorMessage:"Error while fetching possible Field Values."},
+		TRIGGER_ALREADY_EXIST: { code: 407, errorMessage:"Trigger already exist."},
+		ACTION_NOT_FOUND: { code: 407, errorMessage: "Action not found." },
+		ACTION_ALREADY_EXIST: { code: 404, errorMessage: "Action already exist." },
+		ACTION_INVALID_TYPE: { code: 403, errorMessage: "Invalid Type of Action provided." },
+		ACTION_MANUAL_NOT_ALLOWED: { code: 407, errorMessage: "Manual Action not allowed." },
+		ACTION_TYPE_DISALLOWED: { code: 403, errorMessage: "Type of Action cannot be changed once created." },
+		INVALID_CONFIG: {code: 403, errorMessage: "Invalid Config passed."},
+		REPORT_TIME_ELAPSE: {code: 403, errorMessage: "Time Elaspsed for Report 2 is missing or invalid."},
+		ACTION_DELETE_ALREADY_LINKED: { code: 403, errorMessage: "Action cannot be deleted because it is already linked to some Triggers." }
+
+	},
+	monitor: {
+		FORBIDDEN: { code: 401, errorMessage: "You are not allowed to perform this Action." },
+		RULE_ALREADY_EXIST: { code: 402, errorMessage: "Rule already exist." },
+		RULE_INVALID_TYPE: { code: 402, errorMessage: "Invalid Type provided." },
+		DATASOURCE_NOT_FOUND: { code: 403, errorMessage: "Datasource not found." },
+		DATASOURCE_INVALID_TYPE: { code: 403, errorMessage: "Invalid Type of Datasource provided." },
+		DATASOURCE_ALREADY_EXIST: { code: 404, errorMessage: "Datasource already exist." },
+		DATASOURCE_TYPE_DISALLOWED: { code: 403, errorMessage: "Type of Datasource cannot be changed once created." },
+		DATASOURCE_DELETE_ALREADY_LINKED: { code: 403, errorMessage: "Datasource cannot be deleted because it is already linked to some Rules." },
+		QUERY_ALREADY_EXIST: { code: 404, errorMessage: "Query already exist." },
+		QUERY_NOT_FOUND: { code: 405, errorMessage: "Query not found." },
+		QUERY_TYPE_DISALLOWED: { code: 403, errorMessage: "Type of Query cannot be changed once created." },
+		QUERY_DELETE_ALREADY_LINKED: { code: 403, errorMessage: "Query cannot be deleted because it is already linked to some Rules." },
+		CRITERIA_ALREADY_EXIST: { code: 404, errorMessage: "Criteria already exist." },
+		CRITERIA_NOT_FOUND: { code: 405, errorMessage: "Criteria not found." },
+		CRITERIA_DELETE_ALREADY_LINKED: { code: 403, errorMessage: "Criteria cannot be deleted because it is already linked to some Rules." },
+		DATASOURCE_QUERY_TYPE_MISMATCH: { code: 403, errorMessage: "Datasource and Query cannot be of different Types." },
+		ACTION_ALREADY_EXIST: { code: 404, errorMessage: "Action already exist." },
+		ACTION_NOT_FOUND: { code: 403, errorMessage: "Action not found." },
+		EXCEEDED_MAX_RULES: { code: 403, errorMessage:"Reached maximum allowed limit of creating rules."},
+		CODE_NOT_PROVIDED: { code: 403, errorMessage:"Criteria code not provided."}
+	},
+	license: {
+		PARAMETERS_MISSING: { code: 301, errorMessage: "Parameters missing for activating License." },
+		FAILED_SAVING_LICENSE:{ code : 400, errorMessage:"Failed to save the license in the database."},
+		LICENSE_EXPIRED: {code: 400, errorMessage:"License has expired."},
+		INVALID_LICENSE_DATA:{code: 400, errorMessage:"Invalid license data: missing or invalid expiry date."},
+		ACTIVATIONID_DOESNT_MATCH: {code: 400, errorMessage:"Activation ID in the license does not match the current machine."},
+		CANT_DECRYPT_LICENSE:{code: 400, errorMessage:"Failed to decrypt the license."},
+		NO_LICENSE_FOUND:{code: 400, errorMessage: "No license data found in the database."},
+		FINGERPRINT_MISMATCH: { code: 301, errorMessage: "Fingerprint mismatch in License." },
+		ERROR_CHECKING_STATUS: { code: 500, errorMessage: "Error while checking license status." },
+		ERROR_LOADING_LICENSE: {code : 500, errorMessage: "Error loading license."},
+		NO_LICENSE_DATA: {code:500, errorMessage: "No license data loaded."},
+		ERROR_UPDATING_STATUS: {code:500, errorMessage: "Error while updating license status."}
+	},
+	dashboard: {
+		FORBIDDEN: { code: 401, errorMessage: "You are not allowed to perform this Action." },
+		DASHBOARD_ALREADY_EXIST: { code: 402, errorMessage: "Dashboard already exist." },
+		DASHBOARD_NOT_FOUND: { code: 403, errorMessage: "Dashboard not found." },
+		CHART_ALREADY_EXIST: { code: 402, errorMessage: "Chart already exist." },
+		CHART_NOT_FOUND: { code: 403, errorMessage: "Chart not found." },
+		QUERY_MANDATORY: {code: 403, errorMessage: "Query parameters are mandatory."},
+		INVALID_METADATA: {code: 403, errorMessage: "Invalid Metadata passed."}
+	}
+};
+
+module.exports = locale;

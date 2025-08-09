@@ -1,0 +1,30 @@
+{
+	"app": {
+		"port": 7200,
+		"correlation_id_header": "correlation-id",
+		"behind_proxy": false,
+		"logging_masking_list": ["password", "otp"],
+		"login_session_max_age" :  3600000,
+		"ui_base_url" : "https://dev.exsete.com/syrn-as-service/",
+		"tokenExpiryDefaultTime" : 86400000,
+		"resetPasswordTokenLink" : "%sresetPassword?id=%s&token=%s",
+		"db": {
+			"host": "localhost",
+			"port": 27019,
+			"database": "syrn_msme_dev",
+			"user": "exsete",
+			"password": "syrn@msme@1234"
+		},
+		"email" : {
+			"templates" : {
+				"resetPasswordMessage" : "<p>Dear %s </p><p>To reset your password please click on this link or cut and paste this URL into your browser (link expires in 24 hours): %s"
+			},
+			"subject" : {
+				"resetPasswordSubject" : "Reset Password"
+			}
+		}
+	},
+	"auth": {
+		"secret": "r8q,+&1LM3)CD*zAGpx1xm{NeQhc;#"
+	}
+}
