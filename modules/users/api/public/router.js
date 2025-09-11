@@ -6,7 +6,7 @@
 const express = require("express");
 const router = express.Router();
 router.use(express.json());
-
+// router.use(express.urlencoded({extended: true}))
 const logger = require("../../../../includes/logger");
 const validations = require("./validations");
 const middleware = require("./middleware");
@@ -35,16 +35,33 @@ router.use(function (req, res, next) {
 */
 router.post("/login", validations.login, middleware.login);
 
-/** Logout
-* @name logout
+
+/** Registration
+* @name register
 * @memberof Modules.Users.Public.Router
 */
-router.get("/logout", middleware.logout);
+router.post("/register", validations.register, middleware.register);
 
-// Forget Password
-//router.post("/forgetPassword", validations.forgetPassword, middleware.forgetPassword);
+/** Forgot Password
+ * @name forgotPassword
+ * @memberof Modules.Users.Public.Router
+ */
+router.post("/forgotPassword", validations.forgotPassword, middleware.forgotPassword);
 
 // Reset Password
-//router.post("/resetPassword", validations.resetPassword, middleware.resetPassword);
+router.post("/resetPassword", validations.resetPassword, middleware.resetPassword);
+
+//Change passsword
+router.patch("/changePassword", validations.changePassword, middleware.changePassword);
+
+// handles EmailVerification/SecondaryWebsiteVerification also
+router.post("/emailVerification", validations.emailVerification, middleware.emailVerification);
+
+router.get("/emailConfirmation", validations.emailConfirmation, middleware.emailConfirmation);
+
+
+
+router.post("/contactUs", validations.contactUs, middleware.contactUs);
+
 
 module.exports = router;

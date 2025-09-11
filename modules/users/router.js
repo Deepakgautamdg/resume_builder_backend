@@ -6,8 +6,6 @@
 var express = require("express");
 var router = express.Router();
 router.use(express.json());
-
-const core = require("../../includes/core");
 const logger = require("../../includes/logger");
 
 // Request Logging
@@ -25,6 +23,12 @@ router.use("/public", publicRouter);
 // User Router
 // for User Routes like CurrentUser, Profile, etc
 var userRouter = require("./api/user/router");
-router.use("/user", core.doAuthenticate, userRouter);
+router.use("/user", userRouter);
+
+// Admin Router
+// for admin Routes like invite user etc
+var adminRouter = require("./api/admin/router");
+router.use("/admin", adminRouter);
+
 
 module.exports = router;

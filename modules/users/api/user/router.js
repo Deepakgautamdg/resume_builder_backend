@@ -2,15 +2,17 @@
 *
 * @namespace Modules.Users.User.Router
 */
-
 var express = require("express");
 var router = express.Router();
 router.use(express.json());
-
 var logger = require("../../../../includes/logger");
-var validations = require("./validations");
+const validations = require("./validations");
 var middleware = require("./middleware");
-var controller = require("./controller");
+var core=require("../../../../includes/core");
+const acl = core.getModule("acl");
+
+// // Protect this Router with Auth (only allow Logged In use to call this API)
+router.use(core.doAuthenticate);
 
 // Request Logging
 router.use(function (req, res, next) {
@@ -30,6 +32,15 @@ router.use(function (req, res, next) {
 * @memberof Modules.Users.User.Router
 */
 router.get("/current", middleware.current);
+
+/** Logout
+* @name logout
+* @memberof Modules.Users.Public.Router
+*/
+router.get("/logout", middleware.logout);
+
+
+
 
 module.exports = router;
 

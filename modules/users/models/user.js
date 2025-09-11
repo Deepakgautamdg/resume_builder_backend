@@ -1,49 +1,38 @@
 var mongoose = require("mongoose");
+const { CountryCodes } = require("validator/lib/isISO31661Alpha2");
+var Schema = mongoose.Schema;
+//Const account=require("../../models/account");
 
 // Define our User schema
 var userSchema = new mongoose.Schema({
 	name: { type: String, required: true },
-	type: { type: Number, default: 0 },	// 0 --> Normal User, 1 --> Admin User
-	username: {type: String},
+	type: { type: Number},	// 0 --> Normal,  1 --> Admin
+	status: { type: Boolean, default: true },	// True --> Active, False --> Inactive
+	// username: {type: String},
 	email: { type: String, sparse: true },
+	website: {type: String, required: false},
 	password: { type: String, required: true },
 	password_salt: { type: String, required: true },
+	domain_match: { type: Boolean, required: false},
 	mobile: { type: String, sparse: true },
-	company: { type: String },
-	job_title: { type: String },
-	department: { type: String },
+	dial_code: { type: String, sparse: true },
+	country_code: { type: String, sparse: true },
 	createdAt: { type: Date, default: function(){
 		return new Date();
 	} },
 	modifiedAt: { type: Date, default: function(){
 		return new Date();
 	} },
+	permissions: [{
+		resource: { type: String },
+		action: { type: String }
+	}],
 	emailVerificationStatus: { type: Boolean, default: false },
 	mobileVerificationStatus: { type: Boolean, default: false },
-	status: { type: Boolean, default: false },	// True --> Active, False --> Inactive
-	createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-	modifiedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-	settings:{
-		audioAlertSeverity: {type: String, default:"C"}, // 'C' (Critical), 'H' (High), 'M' (Medium), 'L' (Low), 'W' (Warning), 'I' (Information)
-		audioAlert: {type:Boolean, default:false}, // True --> ON, False --> OFF
-		timezone:{type:String, default:"Asia/Kolkata"},
-		timeformat:{type:String, default:"DD-MM-YYYY hh:mm:ss"},
-		events_color_code_opened: {type: String, default: "#ffebeb"}, events_color_code_closed: {type: String, default: "#ebffeb"}, events_color_code_acknowledged: {type: String, default: "#f1eb90"},
-		maxItemsPerPage: {type: Number, default: 10}
-	},
-	userPreference: {
-		eventsCustomColumns: {
-			type: [{
-				name: { type: String },
-				value: { type: String },
-				type: {type: Boolean}
-			}],
-			default: []
-		},
-		eventAutoRefershTime: {type: String, default: "100000"},
-		dashboardAutoRefershTime: {type: String, default: "100000"}
-	},
-	deleted: { type: Boolean, default: false }
+	deleted: { type: Boolean, default: false },
+	accountId: { type: Schema.Types.ObjectId, ref: "account" },
+	suitecrmId: { type: String},
+	suitecrmAccountId: { type: String}
 }, { collection: "users" });
 
 
