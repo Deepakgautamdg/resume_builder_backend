@@ -32,7 +32,7 @@ core.doAuthenticate = function (req, res, next) {
 	return next();
 };
 
-// Get reference of any Module of SYRN
+// Get reference of any Module of keyBuilder
 core.getModule = function(moduleName){
 	var moduleCtrl = require(path.join(__dirname, "../" , "modules", moduleName, "controller.js"));
 	if (typeof moduleCtrl == "function") {

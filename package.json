@@ -1,7 +1,7 @@
 {
-  "name": "syrn",
+  "name": "keyBuilder",
   "version": "1.0.0",
-  "description": "Backend for SYRN-as-a-Service which will be used mainly by Frontend of SYRN-as-a-Service.",
+  "description": "Backend for keyBuilder which will be used mainly by Frontend of keyBuilder.",
   "main": "index.js",
   "bin": "index.js",
   "scripts": {
@@ -18,20 +18,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/exsete/syrn-as-service-backend.git"
+    "url": "git+https://gitlab.com/keyBuilder-backend.git"
   },
   "keywords": [
-    "syrn",
+    "keyBuilder",
     "monitoring",
     "devops",
     "pipeline"
   ],
-  "author": "Exsete Consulting Private Limited",
+  "author": "keyBuilder",
   "license": "ISC",
   "bugs": {
-    "url": "https://gitlab.com/exsete/syrn-as-service-backend/issues"
+    "url": "https://gitlab.com/keyBuilder-backend/issues"
   },
-  "homepage": "https://gitlab.com/exsete/syrn-as-service-backend#README",
+  "homepage": "https://gitlab.com/keyBuilder-backend#README",
   "dependencies": {
     "@casl/ability": "^6.4.0",
     "@casl/mongoose": "^7.1.2",

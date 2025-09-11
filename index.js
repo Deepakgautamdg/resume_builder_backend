@@ -21,7 +21,7 @@ var mongoConnection;
 mongoose.connect("mongodb://" + config.app.db.user + ":" + config.app.db.password + "@" + config.app.db.host + ":" + config.app.db.port + "/" + config.app.db.database).then(function(connection){
 	logger("info", "Main", "mongoose.connect", "Connected to database");
 }).catch(function(err){
-	logger("error", "Main", "mongoose.connect", "Error while connecting to SYRN Database.", err);
+	logger("error", "Main", "mongoose.connect", "Error while connecting to keyBuilder Database.", err);
 });
 
 
@@ -164,7 +164,7 @@ async.each(moduleList, function(moduleName, callback) {
 	});
 }, function(err) {
 	if(err) {
-		return logger("error", "Main", "Error", "Failed loading SYRN.", err);
+		return logger("error", "Main", "Error", "Failed loading keyBuilder.", err);
 	} else {
 		// Successfully Loaded all Modules!
 

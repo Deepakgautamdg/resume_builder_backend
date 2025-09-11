@@ -9,30 +9,26 @@
 			"otp"
 		],
 		"login_session_max_age": 259200000,
-		"ui_base_url": "https://dev.exsete.com/syrn_msme/",
+		"ui_base_url": "",
 		"tokenExpiryDefaultTime": 86400000,
 		"resetPasswordTokenLink": "%sresetPassword?id=%s&token=%s",
-		"inviteUserTokenLink": "%sHome/register?id=%s&token=%s",
-		"verificationTokenLink": "%semailConfirmation?id=%s&token=%s",
-		"secondaryWebsiteVerificationLink": "%swebsiteConfirmation?id=%s&token=%s",
-		"becomeDostTokenLink": "%sdostConfirmation?id=%s&token=%s",
 		"db": {
 			"host": "localhost",
 			"port": 8888,
-			"database": "syrn_msme_dev",
-			"user": "exsete_msme",
-			"password": "syrn%40msme%401234"
+			"database": "",
+			"user": "",
+			"password": ""
 		}
 	},
 	"auth": {
-		"secret": "r8q,+&1LM3)CD*zAGpx1xm{NeQhc;#",
+		"secret": "",
 		"config": {
 			"smtp": {
-				"host": "smtp-relay.brevo.com",
-				"port": "587",
-				"user": "7d9902002@smtp-brevo.com",
-				"password": "DGvQ89tXFmd2a6xO",
-				"from": "syrn@exsete.com"
+				"host": "s",
+				"port": "",
+				"user": "",
+				"password": "",
+				"from": ""
 			}
 		}
 	}

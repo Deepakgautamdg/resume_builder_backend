@@ -61,14 +61,14 @@ const winstonLogger = winston.createLogger({
 			json: false,
 			level: "info",
 			timestamp: true,
-			filename: path.join(process.cwd(), "logs", "syrn.log"),
+			filename: path.join(process.cwd(), "logs", "keyBuilder.log"),
 			showLevel: true
 		}),
 		new winstonRotate({
 			json: false,
 			level: "debug",
 			timestamp: true,
-			filename: path.join(process.cwd(), "logs", "syrn.debug.log"),
+			filename: path.join(process.cwd(), "logs", "keyBuilder.debug.log"),
 			showLevel: true
 		})
 	]
